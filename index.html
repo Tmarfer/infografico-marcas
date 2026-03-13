@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identidades Visuais — 4 Candidatos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Rajdhani:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060a06;
+  --green: #1aff6e;
+  --green2: #0dcc55;
+  --green-dim: #063318;
+  --text: #e8f2e9;
+  --text-dim: #6b876e;
+  --border: rgba(255,255,255,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* INTRO */
+.intro {
+  text-align: center;
+  padding: 64px 40px 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.intro::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, var(--green), transparent);
+  opacity: 0.15;
+}
+.intro-label {
+  font-size: 10px; letter-spacing: 5px;
+  color: var(--green2); text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fd 1s ease both;
+}
+.intro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300; font-style: italic;
+  color: var(--text); line-height: 1.1;
+  margin-bottom: 16px;
+  animation: fd 1s 0.1s ease both;
+}
+.intro-title strong {
+  font-style: normal; font-weight: 600;
+  color: var(--green);
+}
+.intro-sub {
+  font-size: 12px; color: var(--text-dim);
+  letter-spacing: 1px; line-height: 1.8;
+  animation: fd 1s 0.2s ease both;
+}
+
+/* GRID */
+.brands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 900px) {
+  .brands { grid-template-columns: 1fr; }
+}
+
+/* BRAND BLOCK */
+.brand {
+  position: relative;
+  padding: 64px 48px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  cursor: default;
+  transition: background 0.4s ease;
+}
+.brand:nth-child(2n) { border-right: none; }
+.brand:hover { background: rgba(255,255,255,0.015); }
+
+/* BG pattern per brand */
+.brand-1 .bg-shape { /* NEXUS — network nodes */
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+}
+.brand-1 .bg-shape::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(26,255,110,0.06);
+  box-shadow: 0 0 0 40px rgba(26,255,110,0.03), 0 0 0 80px rgba(26,255,110,0.02);
+}
+
+.brand-2 .bg-shape { /* LACUNA — negative space bar */
+  position: absolute; inset: 0; z-index: 0;
+}
+.brand-2 .bg-shape::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(26,255,110,0.08), transparent);
+}
+
+.brand-3 .bg-shape { /* LOGOS — grid */
+  position: absolute; inset: 0; z-index: 0;
+}
+.brand-3 .bg-shape::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(26,255,110,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(26,255,110,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.brand-4 .bg-shape { /* SIÃO — radial light */
+  position: absolute; inset: 0; z-index: 0;
+}
+.brand-4 .bg-shape::before {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(26,255,110,0.06) 0%, transparent 70%);
+}
+
+.brand-content { position: relative; z-index: 1; }
+
+/* BRAND NUMBER */
+.brand-num {
+  font-size: 9px; letter-spacing: 4px;
+  color: var(--text-dim); text-transform: uppercase;
+  margin-bottom: 40px;
+  display: flex; align-items: center; gap: 12px;
+}
+.brand-num::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border);
+}
+
+/* LOGOTYPE */
+.logotype {
+  margin-bottom: 40px;
+}
+
+/* NEXUS logotype */
+.brand-1 .logotype-mark {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 72px; font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--text);
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+}
+.brand-1 .logotype-mark::after {
+  content: '';
+  position: absolute;
+  bottom: 8px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+.brand-1 .logotype-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 6px;
+  color: var(--green2); text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* LACUNA logotype */
+.brand-2 .logotype-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px; font-weight: 300;
+  letter-spacing: 12px;
+  color: var(--text);
+  line-height: 1;
+  display: inline-block;
+  position: relative;
+}
+.brand-2 .logotype-mark .gap {
+  display: inline-block;
+  width: 28px;
+  border-bottom: 2px solid var(--green);
+  vertical-align: middle;
+  margin: 0 2px;
+  position: relative; top: -8px;
+}
+.brand-2 .logotype-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 5px;
+  color: var(--text-dim); text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* LOGOS logotype */
+.brand-3 .logotype-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 76px; font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  display: inline-block;
+}
+.brand-3 .logotype-mark span {
+  color: var(--green);
+  font-style: italic;
+  font-weight: 400;
+}
+.brand-3 .logotype-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; letter-spacing: 4px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* SIÃO logotype */
+.brand-4 .logotype-mark {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 60px; font-weight: 900;
+  letter-spacing: -3px;
+  background: linear-gradient(135deg, var(--green) 0%, #c8ffdc 50%, var(--green2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  display: inline-block;
+}
+.brand-4 .logotype-sub {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 8px; font-weight: 300;
+  letter-spacing: 8px;
+  color: var(--text-dim); text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* TAGLINE */
+.tagline {
+  font-size: 13px; line-height: 1.9;
+  color: var(--text-dim);
+  margin-bottom: 36px;
+  font-style: italic;
+  letter-spacing: 0.3px;
+}
+.brand-1 .tagline { font-family: 'DM Mono', monospace; font-size: 11px; font-style: normal; }
+.brand-2 .tagline { font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+.brand-3 .tagline { font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+.brand-4 .tagline { font-family: 'Unbounded', sans-serif; font-size: 10px; font-style: normal; font-weight: 300; letter-spacing: 1px; }
+
+/* PALETTE */
+.palette-row {
+  display: flex; gap: 8px;
+  margin-bottom: 32px; align-items: flex-end;
+}
+.swatch {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.swatch-color {
+  width: 40px; height: 40px; border-radius: 8px;
+}
+.swatch-label {
+  font-size: 8px; letter-spacing: 1px;
+  color: var(--text-dim); text-transform: uppercase;
+  text-align: center;
+}
+
+/* TYPOGRAPHY SAMPLE */
+.type-sample {
+  margin-bottom: 32px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(0,0,0,0.3);
+}
+.type-label {
+  font-size: 8px; letter-spacing: 3px;
+  color: var(--text-dim); text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.type-display {
+  font-size: 28px; line-height: 1.2;
+  color: var(--text); margin-bottom: 8px;
+}
+.type-body-sample {
+  font-size: 11px; color: var(--text-dim); line-height: 1.8;
+}
+
+/* PERSONALITY TAGS */
+.tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 32px;
+}
+.ptag {
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* MOCK CARD */
+.mock-card {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* BRAND 1 — NEXUS mock */
+.brand-1 .mock-card {
+  background: #080f0a;
+  border: 1px solid rgba(26,255,110,0.2);
+  padding: 24px;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 16px; align-items: center;
+}
+.brand-1 .mock-name { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+.brand-1 .mock-title { font-size: 9px; letter-spacing: 3px; color: var(--green2); text-transform: uppercase; margin-top: 4px; }
+.brand-1 .mock-contact { font-size: 10px; color: var(--text-dim); line-height: 1.9; text-align: right; }
+.brand-1 .mock-logo-sm { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; color: var(--green); letter-spacing: 0; grid-column: 1 / -1; border-top: 1px solid rgba(26,255,110,0.15); padding-top: 16px; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+.brand-1 .mock-logo-sm span { font-size: 9px; letter-spacing: 3px; color: var(--text-dim); font-family: 'DM Mono', monospace; font-weight: 400; }
+
+/* BRAND 2 — LACUNA mock */
+.brand-2 .mock-card {
+  background: #04080a;
+  border: 1px solid rgba(26,255,110,0.1);
+  padding: 28px;
+}
+.brand-2 .mock-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.brand-2 .mock-logo-sm { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 6px; color: var(--text); }
+.brand-2 .mock-logo-sm em { color: var(--green); font-style: normal; }
+.brand-2 .mock-line { height: 1px; background: linear-gradient(90deg, var(--green), transparent); margin-bottom: 20px; opacity: 0.3; }
+.brand-2 .mock-name { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 300; letter-spacing: 2px; color: var(--text); }
+.brand-2 .mock-title { font-size: 9px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
+.brand-2 .mock-contact { font-size: 10px; color: var(--text-dim); line-height: 2; text-align: right; }
+
+/* BRAND 3 — LOGOS mock */
+.brand-3 .mock-card {
+  background: linear-gradient(135deg, #060f06 0%, #0a140a 100%);
+  border: 1px solid rgba(26,255,110,0.12);
+  padding: 28px;
+  position: relative;
+}
+.brand-3 .mock-card::before {
+  content: '';
+  position: absolute; top: 0; left: 28px; right: 28px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.4;
+}
+.brand-3 .mock-logo-sm { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text); margin-bottom: 20px; }
+.brand-3 .mock-logo-sm span { color: var(--green); font-style: italic; font-weight: 400; }
+.brand-3 .mock-row { display: flex; justify-content: space-between; align-items: flex-end; }
+.brand-3 .mock-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 2px; color: var(--text); }
+.brand-3 .mock-title { font-family: 'Cormorant Garamond', serif; font-size: 11px; font-style: italic; color: var(--text-dim); margin-top: 3px; }
+.brand-3 .mock-contact { font-size: 9px; color: var(--text-dim); line-height: 2; text-align: right; letter-spacing: 0.5px; }
+
+/* BRAND 4 — SIÃO mock */
+.brand-4 .mock-card {
+  background: #050d08;
+  border: 1px solid rgba(26,255,110,0.15);
+  padding: 24px;
+  position: relative; overflow: hidden;
+}
+.brand-4 .mock-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+  background: linear-gradient(to top, rgba(26,255,110,0.04), transparent);
+  pointer-events: none;
+}
+.brand-4 .mock-logo-sm { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: -1px; background: linear-gradient(135deg, var(--green), #c8ffdc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px; }
+.brand-4 .mock-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.brand-4 .mock-name { font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0px; color: var(--text); line-height: 1.5; }
+.brand-4 .mock-title { font-family: 'Unbounded', sans-serif; font-size: 7px; font-weight: 300; color: var(--green2); text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+.brand-4 .mock-contact { font-size: 9px; color: var(--text-dim); line-height: 2.1; text-align: right; }
+
+/* section labels */
+.sec-label {
+  font-size: 8px; letter-spacing: 4px;
+  color: var(--text-dim); text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-note { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; }
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--text-dim); font-style: italic; }
+
+@keyframes fd {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+@media (max-width: 600px) {
+  .brand { padding: 40px 24px; }
+  .intro { padding: 48px 24px 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<header class="intro">
+  <p class="intro-label">// Identidade Visual — 4 Candidatos · Uso Digital · Verde Matrix</p>
+  <h1 class="intro-title">Qual nome carrega<br><strong>a empresa que vocês querem ser?</strong></h1>
+  <p class="intro-sub">Cada bloco mostra logotipo, paleta, tipografia, tagline e simulação de cartão digital.<br>Todos compartilham o verde Matrix como DNA, mas cada um fala uma língua diferente.</p>
+</header>
+
+<!-- BRANDS -->
+<div class="brands">
+
+  <!-- ══════════════════ NEXUS ══════════════════ -->
+  <div class="brand brand-1">
+    <div class="bg-shape"></div>
+    <div class="brand-content">
+      <div class="brand-num">01 · NEXUS</div>
+
+      <div class="logotype">
+        <div class="logotype-mark">NEXUS</div>
+        <div class="logotype-sub">Assessoria Tributária</div>
+      </div>
+
+      <p class="tagline">// O ponto central onde o código<br>tributário converge. Vemos o sistema<br>de dentro — operamos fora.</p>
+
+      <div class="sec-label">Paleta</div>
+      <div class="palette-row" style="margin-bottom:32px">
+        <div class="swatch"><div class="swatch-color" style="background:#060f08"></div><div class="swatch-label">Fundo</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0a2012"></div><div class="swatch-label">Surface</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1aff6e"></div><div class="swatch-label">Matrix</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0dcc55"></div><div class="swatch-label">Acento</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#e8f2e9"></div><div class="swatch-label">Texto</div></div>
+      </div>
+
+      <div class="sec-label">Tipografia</div>
+      <div class="type-sample" style="margin-bottom:32px">
+        <div class="type-label">Display — Rajdhani 700</div>
+        <div class="type-display" style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:-1px">Seu tributo.<br>Nossa missão.</div>
+        <div class="type-body-sample" style="font-family:'DM Mono',monospace;margin-top:10px">Conexão direta entre o sistema e a solução.</div>
+      </div>
+
+      <div class="sec-label">Personalidade</div>
+      <div class="tags" style="margin-bottom:32px">
+        <span class="ptag" style="background:rgba(26,255,110,0.08);color:#1aff6e;border:1px solid rgba(26,255,110,0.2)">Tecnológico</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.08);color:#1aff6e;border:1px solid rgba(26,255,110,0.2)">Preciso</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.08);color:#1aff6e;border:1px solid rgba(26,255,110,0.2)">Central</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.08);color:#1aff6e;border:1px solid rgba(26,255,110,0.2)">Conectivo</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.08);color:#1aff6e;border:1px solid rgba(26,255,110,0.2)">Dominante</span>
+      </div>
+
+      <div class="sec-label">Cartão digital</div>
+      <div class="mock-card">
+        <div>
+          <div class="mock-name">Josiane Silva de Oliveira</div>
+          <div class="mock-title">Auditora · Consultora Tributária</div>
+        </div>
+        <div class="mock-contact">
+          josiane@nexus.com.br<br>
+          +55 61 9xxxx-xxxx<br>
+          linkedin/nexustributaria
+        </div>
+        <div class="mock-logo-sm">
+          NEXUS <span>Assessoria Tributária</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ LACUNA ══════════════════ -->
+  <div class="brand brand-2">
+    <div class="bg-shape"></div>
+    <div class="brand-content">
+      <div class="brand-num">02 · LACUNA</div>
+
+      <div class="logotype">
+        <div class="logotype-mark">LAC<span class="gap"></span>NA</div>
+        <div class="logotype-sub">Consultoria Tributária Especializada</div>
+      </div>
+
+      <p class="tagline">Toda carga tributária indevida<br>existe porque há uma lacuna.<br>Nós a encontramos antes do fisco.</p>
+
+      <div class="sec-label">Paleta</div>
+      <div class="palette-row" style="margin-bottom:32px">
+        <div class="swatch"><div class="swatch-color" style="background:#04080a"></div><div class="swatch-label">Fundo</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#071210"></div><div class="swatch-label">Surface</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0dcc55"></div><div class="swatch-label">Matrix</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#d4f5e1"></div><div class="swatch-label">Claro</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f0f7f2"></div><div class="swatch-label">Texto</div></div>
+      </div>
+
+      <div class="sec-label">Tipografia</div>
+      <div class="type-sample" style="margin-bottom:32px">
+        <div class="type-label">Display — Cormorant Garamond 300</div>
+        <div class="type-display" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:32px;letter-spacing:4px">A brecha legal<br>que muda tudo.</div>
+        <div class="type-body-sample" style="font-family:'Cormorant Garamond',serif;font-size:13px;margin-top:10px;font-style:italic">Precisão cirúrgica no código tributário.</div>
+      </div>
+
+      <div class="sec-label">Personalidade</div>
+      <div class="tags" style="margin-bottom:32px">
+        <span class="ptag" style="background:rgba(13,204,85,0.06);color:#0dcc55;border:1px solid rgba(13,204,85,0.15)">Jurídico</span>
+        <span class="ptag" style="background:rgba(13,204,85,0.06);color:#0dcc55;border:1px solid rgba(13,204,85,0.15)">Minimalista</span>
+        <span class="ptag" style="background:rgba(13,204,85,0.06);color:#0dcc55;border:1px solid rgba(13,204,85,0.15)">Cirúrgico</span>
+        <span class="ptag" style="background:rgba(13,204,85,0.06);color:#0dcc55;border:1px solid rgba(13,204,85,0.15)">Estratégico</span>
+        <span class="ptag" style="background:rgba(13,204,85,0.06);color:#0dcc55;border:1px solid rgba(13,204,85,0.15)">Silencioso</span>
+      </div>
+
+      <div class="sec-label">Cartão digital</div>
+      <div class="mock-card">
+        <div class="mock-top">
+          <div class="mock-logo-sm">LAC<em style="margin:0 3px;opacity:0.4">|</em>NA</div>
+          <div class="mock-contact">
+            thiago@lacuna.adv.br<br>
+            +55 61 9xxxx-xxxx<br>
+            linkedin/lacunatributaria
+          </div>
+        </div>
+        <div class="mock-line"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <div class="mock-name">Thiago Marques Fernandes</div>
+            <div class="mock-title">Advogado Tributarista · Auditor TCU</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ LOGOS ══════════════════ -->
+  <div class="brand brand-3">
+    <div class="bg-shape"></div>
+    <div class="brand-content">
+      <div class="brand-num">03 · LOGOS</div>
+
+      <div class="logotype">
+        <div class="logotype-mark">L<span>ó</span>gos</div>
+        <div class="logotype-sub">Assessoria & Consultoria Empresarial</div>
+      </div>
+
+      <p class="tagline">A razão que o seu tributo ainda não<br>encontrou. A lógica que transforma<br>carga em vantagem.</p>
+
+      <div class="sec-label">Paleta</div>
+      <div class="palette-row" style="margin-bottom:32px">
+        <div class="swatch"><div class="swatch-color" style="background:#060f06"></div><div class="swatch-label">Fundo</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0c1a0c"></div><div class="swatch-label">Surface</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1aff6e"></div><div class="swatch-label">Matrix</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#c9a84c"></div><div class="swatch-label">Ouro</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f5f0e8"></div><div class="swatch-label">Texto</div></div>
+      </div>
+
+      <div class="sec-label">Tipografia</div>
+      <div class="type-sample" style="margin-bottom:32px">
+        <div class="type-label">Display — Playfair Display 700 + italic</div>
+        <div class="type-display" style="font-family:'Playfair Display',serif;font-weight:700;font-size:28px">A razão <span style="font-style:italic;color:#1aff6e;font-weight:400">que convence.</span></div>
+        <div class="type-body-sample" style="font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;margin-top:8px">Inteligência tributária com autoridade técnica.</div>
+      </div>
+
+      <div class="sec-label">Personalidade</div>
+      <div class="tags" style="margin-bottom:32px">
+        <span class="ptag" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)">Intelectual</span>
+        <span class="ptag" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)">Sólido</span>
+        <span class="ptag" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)">Clássico</span>
+        <span class="ptag" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)">Internacional</span>
+        <span class="ptag" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)">Autoridade</span>
+      </div>
+
+      <div class="sec-label">Cartão digital</div>
+      <div class="mock-card">
+        <div class="mock-logo-sm">L<span>ó</span>gos</div>
+        <div class="mock-row">
+          <div>
+            <div class="mock-name">Josiane Silva de Oliveira</div>
+            <div class="mock-title">Contadora · Auditora Fiscal SEFAZ-DF</div>
+          </div>
+          <div class="mock-contact">
+            josiane@logos.tax<br>
+            +55 61 9xxxx-xxxx<br>
+            logos.tax
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ SIÃO ══════════════════ -->
+  <div class="brand brand-4">
+    <div class="bg-shape"></div>
+    <div class="brand-content">
+      <div class="brand-num">04 · SIÃO</div>
+
+      <div class="logotype">
+        <div class="logotype-mark">SIÃO</div>
+        <div class="logotype-sub">Consultoria Tributária · Fora do Sistema</div>
+      </div>
+
+      <p class="tagline">A última cidade livre.<br>O único lugar onde a verdade<br>tributária existe de verdade.</p>
+
+      <div class="sec-label">Paleta</div>
+      <div class="palette-row" style="margin-bottom:32px">
+        <div class="swatch"><div class="swatch-color" style="background:#050d08"></div><div class="swatch-label">Fundo</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#081508"></div><div class="swatch-label">Surface</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1aff6e"></div><div class="swatch-label">Matrix</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#c8ffdc"></div><div class="swatch-label">Luz</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#ffffff"></div><div class="swatch-label">Puro</div></div>
+      </div>
+
+      <div class="sec-label">Tipografia</div>
+      <div class="type-sample" style="margin-bottom:32px">
+        <div class="type-label">Display — Unbounded 900</div>
+        <div class="type-display" style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:22px;letter-spacing:-1px;background:linear-gradient(135deg,#1aff6e,#c8ffdc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Fora do<br>sistema.</div>
+        <div class="type-body-sample" style="font-family:'Unbounded',sans-serif;font-weight:300;font-size:9px;letter-spacing:2px;margin-top:10px;text-transform:uppercase">Do lado certo da lei.</div>
+      </div>
+
+      <div class="sec-label">Personalidade</div>
+      <div class="tags" style="margin-bottom:32px">
+        <span class="ptag" style="background:rgba(26,255,110,0.1);color:#1aff6e;border:1px solid rgba(26,255,110,0.25)">Libertador</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.1);color:#1aff6e;border:1px solid rgba(26,255,110,0.25)">Verdadeiro</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.1);color:#1aff6e;border:1px solid rgba(26,255,110,0.25)">Ousado</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.1);color:#1aff6e;border:1px solid rgba(26,255,110,0.25)">Independente</span>
+        <span class="ptag" style="background:rgba(26,255,110,0.1);color:#1aff6e;border:1px solid rgba(26,255,110,0.25)">Protetor</span>
+      </div>
+
+      <div class="sec-label">Cartão digital</div>
+      <div class="mock-card">
+        <div class="mock-logo-sm">SIÃO</div>
+        <div class="mock-row">
+          <div>
+            <div class="mock-name">Thiago Marques<br>Fernandes</div>
+            <div class="mock-title">Advogado · Auditor TCU</div>
+          </div>
+          <div class="mock-contact">
+            thiago@siao.tax<br>
+            +55 61 9xxxx-xxxx<br>
+            siao.tax
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-note">// Uso confidencial · Reestruturação societária 2025</div>
+  <div class="footer-brand">4 candidatos · 1 escolha</div>
+  <div class="footer-note">Digital · Verde Matrix · CNPJ 54.498.490/0001-27</div>
+</footer>
+
+</body>
+</html>
